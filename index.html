@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prolash CRM</title>
+<link rel="icon" href="https://prolash.com.br/images/logo-prolash-dourado.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   PROLASH CRM — design system (base beautyflow, cores Prolash)
+   Edite as cores aqui ou pela tela Aparência.
+   ========================================================= */
+:root{
+  --brand:#C29731;            /* dourado Prolash (cor principal) */
+  --brand-2:#E6C36A;          /* dourado claro do degradê */
+  --plum:#1A1520;             /* roxo-preto Prolash */
+  --rose:#C2185B;             /* rosa Prolash */
+  color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#0E0A11);
+  --card:light-dark(#FFFFFF,#18131D);
+  --card2:light-dark(#FAFAF8,#1F1925);
+  --input:light-dark(#F6F6F4,#241D2A);
+  --hover:light-dark(rgb(0 0 0/.04),rgb(255 255 255/.05));
+  --text:light-dark(#111111,#F6F1E7);
+  --muted:light-dark(#5E5E5E,#A99F92);
+  --subtle:light-dark(#8A8A8A,#6E6577);
+  --border:light-dark(rgb(0 0 0/.08),rgb(255 255 255/.08));
+  --acc:light-dark(color-mix(in srgb,var(--brand) 62%,#000),color-mix(in srgb,var(--brand) 80%,#fff));
+  --accbg:light-dark(color-mix(in srgb,var(--brand) 12%,transparent),color-mix(in srgb,var(--brand) 16%,transparent));
+  --btn:#111111;
+  --onbrand:light-dark(#FFFFFF,#1A1520);
+  --glow:light-dark(0 6px 16px -10px rgb(0 0 0/.45),0 8px 22px -10px color-mix(in srgb,var(--brand) 85%,transparent));
+  --glass:light-dark(rgb(255 255 255/.86),rgb(14 10 17/.78));
+  --ok:light-dark(#11703F,#57D68D);--okbg:light-dark(rgb(17 112 63/.08),rgb(87 214 141/.12));
+  --bad:light-dark(#A3164E,#FF7AAE);--badbg:light-dark(rgb(194 24 91/.08),rgb(255 122 174/.13));
+  --warn:light-dark(#7A560F,#F2C15A);--warnbg:light-dark(rgb(194 151 49/.14),rgb(242 193 90/.13));
+  --info:light-dark(#23557D,#7DB8F0);--infobg:light-dark(rgb(35 85 125/.08),rgb(125 184 240/.12));
+  --lift:light-dark(0 18px 40px -20px rgb(0 0 0/.18),0 18px 40px -16px rgb(0 0 0/.7));
+  --r:14px;
+}
+[data-theme=light]{color-scheme:light}[data-theme=dark]{color-scheme:dark;--btn:linear-gradient(180deg,var(--brand-2) 0%,var(--brand) 100%)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--text);font:15px/1.5 Poppins,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit;color:inherit}
+.serif{font-family:Poppins,sans-serif;font-weight:400;letter-spacing:-.01em}
+.layout{display:flex;min-height:100dvh}
+/* ---------- sidebar ---------- */
+.side{position:sticky;top:0;height:100dvh;width:248px;flex:0 0 auto;display:flex;flex-direction:column;background:var(--card);border-right:1px solid var(--border);transition:width .2s;z-index:30}
+.side.mini{width:68px}
+.sh{display:flex;align-items:center;gap:10px;height:72px;padding:0 14px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);min-width:0}
+.brand img{height:38px;width:auto;display:block}
+.brand b{font:400 18px/1 Poppins,sans-serif;white-space:nowrap}
+.brand small{display:block;font:400 10px/1 Poppins;letter-spacing:.18em;color:var(--acc);margin-top:4px}
+.ib{width:36px;height:36px;display:inline-grid;place-items:center;border-radius:10px;border:0;background:none;color:var(--muted);cursor:pointer;flex:0 0 auto}
+.ib:hover{background:var(--hover);color:var(--text)}
+.nav{flex:1;overflow:auto;padding:8px 10px 12px}
+.gh{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;padding:14px 12px 4px;font-size:11.5px;color:var(--subtle);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;font-weight:400}
+.gh svg{margin-left:auto;transition:.2s}.gh[aria-expanded=false] svg{transform:rotate(-90deg)}
+.gl[hidden]{display:none}
+.ni{display:flex;align-items:center;gap:12px;padding:7px 12px;margin:1px 0;border-radius:9px;font-size:14px;color:var(--muted);text-decoration:none;transition:background .15s,color .15s}
+.ni:hover{background:var(--hover);color:var(--text)}
+.ni.on{background:var(--accbg);color:var(--text);font-weight:400}
+.ni.on svg{color:var(--acc)}
+.ni svg{width:18px;height:18px;flex:0 0 18px}
+.cnt{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:var(--btn);color:var(--onbrand);font:400 11px/20px Poppins;text-align:center;padding:0 6px}
+.side.mini .lbl,.side.mini .gh,.side.mini .brand-txt,.side.mini .cnt,.side.mini .sf-txt{display:none}
+.side.mini .ni{justify-content:center;padding:9px 0}
+.side.mini .sh{justify-content:center;padding:0}
+.side.mini .brand{display:none}
+.sf{padding:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.integ{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:0 0 7px;box-shadow:0 0 0 3px var(--okbg)}
+/* ---------- topbar ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;height:64px;display:flex;align-items:center;gap:12px;padding:0 24px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.search{flex:1;max-width:460px;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:11px;background:var(--input);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:14px}
+.search kbd{margin-left:auto;font:400 11px Poppins;padding:2px 6px;border-radius:6px;border:1px solid var(--border);color:var(--subtle)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--onbrand);font-weight:400;font-size:13px;flex:0 0 36px}
+.content{padding:26px 28px 96px;display:flex;flex-direction:column;gap:20px;max-width:1500px;width:100%;margin:0 auto}
+.ph{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+.ph p{margin:0 0 4px;color:var(--muted);font-size:13.5px}
+.ph h1{font:400 34px/1.1 Poppins,sans-serif;letter-spacing:-.015em}
+/* ---------- componentes ---------- */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;min-width:0}
+.card.pad0{padding:0}
+.card h2{font-size:16px;font-weight:400}
+.ch-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:11px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:400;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .12s,background .15s}
+.btn:hover{background:var(--hover)}.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--btn);color:var(--onbrand);border:0;box-shadow:var(--glow)}
+.btn.pri:hover{filter:brightness(1.05)}
+.btn.ghost{background:none;border-color:transparent}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn.dang{color:var(--bad)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:400;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--hover);color:var(--muted)}
+.c-ok{background:var(--okbg);color:var(--ok)}.c-bad{background:var(--badbg);color:var(--bad)}.c-warn{background:var(--warnbg);color:var(--warn)}.c-info{background:var(--infobg);color:var(--info)}.c-acc{background:var(--accbg);color:var(--acc)}
+.c-solid{background:var(--btn);color:var(--onbrand)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--input);border:1px solid var(--border)}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:9px;font-size:13px;font-weight:400;color:var(--muted);cursor:pointer;min-height:32px}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.kpi{position:relative;overflow:hidden}
+.kpi .l{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:8px}
+.kpi .v{font:400 34px/1.1 Poppins,sans-serif;margin:10px 0 6px}
+.kpi .d{font-size:12.5px;font-weight:400}
+.kpi.hero{background:radial-gradient(120% 120% at 100% 0%,color-mix(in srgb,var(--brand) 32%,transparent),transparent 60%),var(--card)}
+.ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accbg);color:var(--acc)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--border)}
+.row:first-of-type{border-top:0}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-size:14px}.row .t span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:400;flex:0 0 34px}
+.chn.IG{background:var(--badbg);color:var(--bad)}.chn.WA{background:var(--okbg);color:var(--ok)}
+.bar{height:8px;border-radius:99px;background:var(--input);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+.lb{font-size:11px;letter-spacing:.08em;font-weight:400;color:var(--subtle);text-transform:uppercase;margin:0}
+.fld{display:flex;flex-direction:column;gap:6px}
+.inp,select.inp,textarea.inp{width:100%;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--input);outline:none}
+.inp:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+textarea.inp{min-height:90px;resize:vertical}
+/* conversas */
+.inbox{display:grid;grid-template-columns:320px minmax(0,1fr) 300px;gap:14px;min-height:640px}
+.clist{display:flex;flex-direction:column;overflow:auto;max-height:720px}
+.ci{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border:0;border-bottom:1px solid var(--border);background:none;cursor:pointer}
+.ci:hover{background:var(--hover)}.ci.on{background:var(--accbg);box-shadow:inset 3px 0 0 var(--brand)}
+.thread{display:flex;flex-direction:column;overflow:hidden}
+.msgs{flex:1;padding:20px;display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:560px;background:radial-gradient(60% 50% at 100% 0%,var(--accbg),transparent 70%)}
+.bub{max-width:76%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-line}
+.bub small{display:block;margin-top:4px;font-size:11px;opacity:.65}
+.bub.cli{background:var(--card2);border:1px solid var(--border);border-bottom-left-radius:5px;align-self:flex-start}
+.bub.ia{background:var(--btn);color:var(--onbrand);border-bottom-right-radius:5px;align-self:flex-end}
+.bub.eq{background:var(--warnbg);color:var(--warn);border:1px dashed var(--warn);align-self:flex-end}
+.bub.eu{background:var(--plum);color:#F6F1E7;align-self:flex-end;border-bottom-right-radius:5px}
+[data-theme=dark] .bub.eu{background:#3A2F42}
+/* funil */
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--card2);border:1px solid var(--border);border-radius:var(--r);padding:10px;display:flex;flex-direction:column;gap:8px;min-height:560px;transition:background .15s}
+.col.over{background:var(--accbg);border-color:var(--acc)}
+.col-h{display:flex;align-items:center;gap:8px;padding:4px 6px 6px}
+.col-h b{font-size:14px}.col-h .sum{margin-left:auto;font-size:12px;color:var(--muted);font-weight:400}
+.deal{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:7px;cursor:grab;text-align:left;width:100%}
+.deal:hover{box-shadow:var(--lift);border-color:color-mix(in srgb,var(--brand) 40%,transparent)}
+.deal.drag{opacity:.4}
+.deal b{font-size:14px}
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;min-width:680px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.08em;font-weight:400;color:var(--subtle);text-transform:uppercase;padding:12px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:middle}
+.tbl tr:hover td{background:var(--hover)}
+.tbl .inp{min-height:36px;padding:4px 10px}
+.scroll{overflow-x:auto}
+/* expedição */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.steps i{display:block;height:6px;border-radius:99px;background:var(--input)}
+.steps li.done i{background:var(--btn)}
+.steps span{font-size:12px;color:var(--subtle)}.steps li.done span{color:var(--text)}.steps li.cur span{font-weight:400}
+.box{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.opt{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);cursor:pointer;text-align:left}
+.opt.on{border:2px solid var(--brand)}
+.tl{display:flex;gap:12px}.tl .d{flex:0 0 12px;height:12px;border-radius:50%;margin-top:4px;border:2px solid var(--subtle)}.tl .d.ok{background:var(--ok);border-color:var(--ok)}
+/* produtos */
+.prod{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pimg{aspect-ratio:4/3;border-radius:12px;background:var(--card2) center/contain no-repeat;border:1px solid var(--border)}
+/* modal, toast, cmdk */
+.ov{position:fixed;inset:0;background:rgb(10 6 12/.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:80}
+.ov.open{display:flex}
+.modal{width:min(560px,100%);max-height:90dvh;overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--lift);padding:22px;display:flex;flex-direction:column;gap:14px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--plum);color:#F6F1E7;padding:12px 18px;border-radius:12px;font-weight:400;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:90;box-shadow:var(--lift);display:flex;gap:8px;align-items:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast i{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.cmdk{width:min(560px,100%);background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--lift);overflow:hidden;align-self:flex-start;margin-top:10vh}
+.cmdk input{width:100%;border:0;border-bottom:1px solid var(--border);background:none;padding:16px 18px;font-size:16px;outline:none}
+.cmdk a{display:flex;gap:12px;align-items:center;padding:11px 18px;color:var(--text);text-decoration:none;font-size:14px}
+.cmdk a:hover,.cmdk a.sel{background:var(--accbg)}
+.ph h1,.kpi .v,.serif{font-weight:300!important;letter-spacing:-.025em}
+body{font-weight:300}b,strong,h2,h3,th,.lb,.chip,.btn,.ni.on,.cnt,dt{font-weight:400}
+.card{box-shadow:0 1px 2px rgb(0 0 0/.03)}
+.kpi.hero{background:linear-gradient(135deg,var(--accbg),transparent 55%),var(--card)}
+.ni.on{background:var(--hover);box-shadow:inset 2px 0 0 var(--brand)}
+.bub.ia{font-weight:300}
+/* mobile */
+.tabbar,.fab{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:10px;border:2px solid var(--border);cursor:pointer}
+.sw button.on{outline:2px solid var(--text);outline-offset:2px}
+.tog{position:relative;width:46px;height:26px;border-radius:99px;border:0;background:var(--input);cursor:pointer;flex:0 0 46px;box-shadow:inset 0 0 0 1px var(--border)}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--subtle);transition:.2s}
+.tog[aria-pressed=true]{background:var(--btn)}.tog[aria-pressed=true]::after{left:23px;background:#fff}
+@media (max-width:1180px){.inbox{grid-template-columns:300px minmax(0,1fr)}.inbox .lead-side{display:none}}
+@media (max-width:860px){
+  .side{display:none}
+  .top{padding:0 14px}.search{flex:0 0 40px;padding:0;justify-content:center}.search .stx,.search kbd,.sync{display:none}.mlogo{display:block!important}.content{padding:18px 14px 110px}
+  .ph h1{font-size:28px}
+  .inbox{grid-template-columns:1fr}.g2{grid-template-columns:1fr}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--glass);backdrop-filter:blur(14px);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);text-decoration:none;padding:6px 0;position:relative}
+  .tabbar a.on{color:var(--acc);font-weight:400}
+  .tabbar svg{width:22px;height:22px}
+  .fab{display:inline-flex;position:fixed;right:16px;bottom:84px;z-index:41}
+  .mgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side" id="side" aria-label="Menu">
+  <div class="sh">
+    <a class="brand" href="#painel" aria-label="Prolash CRM"><img id="logoImg" src="https://prolash.com.br/images/logo-prolash-dourado.png" alt="Prolash"><b id="brandName" class="sr">Prolash</b><span class="brand-txt"><small style="margin:0;padding:4px 8px;border-radius:6px;background:var(--accbg)">CRM</small></span></a>
+    <button class="ib" id="mini" aria-label="Recolher menu" style="margin-left:auto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+  </div>
+  <nav class="nav" id="nav"></nav>
+  <div class="sf">
+    <span class="lb sf-txt">Integrações</span>
+    <span class="integ"><span class="dot"></span><span class="sf-txt">Loja prolash.com.br</span></span>
+    <span class="integ"><span class="dot"></span><span class="sf-txt">WhatsApp · Instagram</span></span>
+    <span class="integ"><span class="dot"></span><span class="sf-txt">Melhor Envio</span></span>
+  </div>
+</aside>
+<div class="main">
+  <header class="top"><img class="mlogo" id="mLogo" src="https://prolash.com.br/images/logo-prolash-dourado.png" alt="Prolash" style="height:34px;display:none">
+    <button class="search" id="openK" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="stx">Buscar cliente, pedido ou tela</span><kbd>Ctrl K</kbd></button>
+    <span style="margin-left:auto"></span>
+    <span class="chip c-ok sync" style="font-size:12px"><span class="dot" style="box-shadow:none;width:6px;height:6px;flex-basis:6px"></span>Loja sincronizada</span>
+    <button class="ib" id="theme" aria-label="Alternar tema claro e escuro"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="ib" aria-label="Notificações" data-toast="4 conversas esperam você"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+    <span class="av" aria-label="Equipe Prolash">PL</span>
+  </header>
+  <main class="content" id="app" aria-live="polite"></main>
+</div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Menu rápido"></nav>
+<a class="btn pri fab" href="#conversas">Nova conversa</a>
+<div class="ov" id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="ov" id="kov"><div class="cmdk" role="dialog" aria-label="Busca rápida"><input id="kin" placeholder="Ir para… (Painel, Funil, Expedição)" aria-label="Buscar"><div id="klist"></div></div></div>
+<div class="toast" id="toast" role="status"><i></i><span></span></div>
+
+<script>
+/* ================= ÍCONES ================= */
+const P={painel:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+conversas:'<path d="M4 5h16v11H9l-5 4z"/>',funil:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',
+expedicao:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',carrinhos:'<path d="M3 4h3l2.5 11h10L21 8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+clientes:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c1.9.7 3.1 2.5 3.5 5.4"/>',
+produtos:'<path d="M12 2v4M8 6h8l-1 5H9z"/><path d="M7 11h10v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/>',bot:'<rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01M9.5 16h5"/>',
+aparencia:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
+disparos:'<path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',chev:'<path d="m6 9 6 6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',fire:'<path d="M12 3s5 4 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3 1-5.5 1-7.5z"/>'};
+const I=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
+
+/* ================= DADOS (edite aqui ou pelas telas) ================= */
+const SEED={
+ marca:{nome:'Prolash',logo:'https://prolash.com.br/images/logo-prolash-dourado.png',cor:'#C29731',cor2:'#E6C36A'},
+ produtos:[
+  {id:'p1',nome:'PROLASH UV LED 6W — Branca',pix:650,cartao:725,estoque:14,img:'https://prolash.com.br/images/luminaria-6w-branca-1-altura-total.png',desc:'Altura 1,90 m · lâmpada UV LED 6W'},
+  {id:'p2',nome:'PROLASH UV LED Portátil — Sem fio',pix:650,cartao:725,estoque:9,img:'https://prolash.com.br/images/luminaria-branca-altura-total-190cm.png',desc:'Lançamento · sem fio · cor preta'},
+  {id:'p3',nome:'Professional Adhesive 3g',pix:65,cartao:75,estoque:120,img:'https://prolash.com.br/images/adesivo-3g-frasco.jpeg',desc:'Cor roxa · secagem em 1 s · ANVISA'},
+  {id:'p4',nome:'Professional Adhesive 5g',pix:85,cartao:95,estoque:86,img:'https://prolash.com.br/images/adesivo-3g-frasco.jpeg',desc:'Cor roxa · secagem em 1 s · ANVISA'}],
+ bot:{ativoWA:true,ativoIG:true,nome:'Assistente Prolash',tom:'Acolhedor e direto',boas:'Oi! Sou a assistente da Prolash ✨ Posso te ajudar com a luminária UV LED, a cola ou o seu pedido.',fallback:'(11) 94166-1616',
+  faq:[{p:'Qual a diferença da luminária 6W para a portátil?',r:'A 6W fica fixa na bancada (1,90 m). A portátil é sem fio, ideal para quem atende em mais de um lugar.'},
+       {p:'A cola funciona sem a luminária?',r:'Não. O Professional Adhesive é uma cola UV: ela seca em 1 segundo quando recebe a luz UV LED.'},
+       {p:'Qual o prazo de entrega?',r:'Enviamos para todo o Brasil pelo Melhor Envio. O prazo aparece no carrinho conforme o CEP.'}]},
+ conversas:[
+  {id:'c1',nome:'Patrícia Alves',canal:'IG',origem:'Anúncio Natal PRO',hora:'14:52',fone:'@patricia.lashdesign',temp:'Quente',status:'IA respondendo',perfil:'Lash profissional',interesse:'Luminária 6W Branca',etapa:'Negociando',motivo:'Comparou modelos, perguntou prazo para Curitiba e pediu o Pix.',
+   msgs:[['cli','Oi! Vi o anúncio de Natal. Qual a diferença da luminária branca pra portátil?','14:46'],['ia','Oi, Patrícia! A 6W fica fixa na bancada, com 1,90 m. A Portátil é sem fio. As duas saem por R$ 650 no Pix (R$ 725 em 3x).','14:46'],['cli','Trabalho só no meu studio. Chega quando em Curitiba?','14:50'],['ia','Então a 6W Branca é a ideal. Para Curitiba fica entre 2 e 6 dias úteis. Com o cupom NATALPRO você ganha 10%. Gero o Pix?','14:51'],['cli','Quero sim!','14:52']]},
+  {id:'c2',nome:'Renata Souza',canal:'WA',origem:'WhatsApp orgânico',hora:'14:40',fone:'(41) 9 8812-0000',temp:'Morno',status:'Aguardando você',perfil:'Revendedora',interesse:'20× Adhesive 5g',etapa:'Qualificando',motivo:'Quer preço de revenda, que não está cadastrado. A IA passou para a equipe.',
+   msgs:[['cli','Boa tarde, vocês têm preço especial pra revenda da cola?','14:36'],['ia','Boa tarde, Renata! Para revenda preciso confirmar com a equipe. Já avisei e te respondem em instantes. Quantas unidades?','14:37'],['cli','Umas 20 da de 5g','14:40'],['eq','Nota interna: preço de revenda não cadastrado.','14:40']]},
+  {id:'c3',nome:'Aline Martins',canal:'WA',origem:'Anúncio → WhatsApp',hora:'14:31',fone:'(11) 9 7340-0000',temp:'Quente',status:'IA respondendo',perfil:'Iniciante',interesse:'UV LED Portátil',etapa:'Aguardando pagamento',motivo:'Mandou áudio com dúvida, recebeu o carrinho com cupom e abriu o pagamento.',
+   msgs:[['cli','🎙 Áudio 0:42 (transcrito): Tô começando na extensão, a portátil serve pra quem não tem experiência? Precisa de cola especial?','14:24'],['ia','Serve sim, Aline! Ela usa a cola UV (Professional Adhesive), que seca em 1 segundo com a luz. A de 3g sai por R$ 65 no Pix.','14:25'],['cli','Me manda o link dos dois?','14:29'],['ia','Aqui está o carrinho com a Portátil + Adhesive 3g, já com o cupom NATALPRO 💛','14:31']]},
+  {id:'c4',nome:'Bruna Costa',canal:'WA',origem:'Carrinho abandonado',hora:'13:58',fone:'(44) 9 9120-0000',temp:'Quente',status:'IA respondendo',perfil:'Lash profissional',interesse:'Luminária 6W Preta',etapa:'Negociando',motivo:'Abandonou o carrinho de R$ 650. A IA chamou com o cupom e ela respondeu.',
+   msgs:[['ia','Oi, Bruna! Sua Luminária UV LED ficou no carrinho. Separei o cupom NATALPRO (10% off) para você finalizar hoje.','13:40'],['cli','Esqueci! O frete pra Maringá fica quanto?','13:56'],['ia','PAC R$ 22,90 ou SEDEX R$ 38,40. Te mando o link com o cupom?','13:58']]},
+  {id:'c5',nome:'Thaís Menezes',canal:'IG',origem:'Story patrocinado',hora:'13:20',fone:'@thais.menezes.lash',temp:'Frio',status:'Resolvida',perfil:'Lash profissional',interesse:'Adhesive 5g',etapa:'Comprou',motivo:'Cliente recorrente. Pagou o Pix e o pedido foi para a expedição.',
+   msgs:[['cli','Quero mais uma cola de 5g, me manda o Pix','13:12'],['ia','Claro! Pix de R$ 85 gerado para o Adhesive 5g.','13:13'],['ia','Pagamento confirmado! Pedido #1049 na expedição. Te aviso com o rastreio.','13:20']]}],
+ etapas:['Novo','Qualificando','Negociando','Aguardando pagamento','Comprou'],
+ leads:[
+  ['Larissa Nunes','IG','Morno','Iniciante','Novo','Cola UV',65,'Anúncio Natal'],['Gabi Torres','WA','Frio','Lash profissional','Novo','Catálogo',0,'WhatsApp orgânico'],['Mirela Duarte','IG','Morno','Lash profissional','Novo','Luminária 6W — cores',650,'Story patrocinado'],
+  ['Renata Souza','WA','Morno','Revendedora','Qualificando','20× Adhesive 5g',1700,'WhatsApp orgânico'],['Carla Pimenta','IG','Frio','Iniciante','Qualificando','Comparando marcas',650,'Anúncio Natal'],['Joana Reis','WA','Morno','Lash profissional','Qualificando','UV LED Portátil',650,'Cupom de afiliada'],
+  ['Patrícia Alves','IG','Quente','Lash profissional','Negociando','Luminária 6W Branca',650,'Anúncio Natal'],['Bruna Costa','WA','Quente','Lash profissional','Negociando','Luminária 6W Preta',650,'Carrinho abandonado'],['Débora Lins','WA','Quente','Revendedora','Negociando','Kit luminária + 5 colas',1075,'WhatsApp orgânico'],
+  ['Aline Martins','WA','Quente','Iniciante','Aguardando pagamento','Portátil + Adhesive 3g',715,'Anúncio Natal'],['Sofia Ramos','IG','Quente','Lash profissional','Aguardando pagamento','Adhesive 5g',85,'Story patrocinado'],
+  ['Thaís Menezes','IG','Quente','Lash profissional','Comprou','Adhesive 5g · #1049',85,'Story patrocinado'],['Camila Rocha','WA','Quente','Lash profissional','Comprou','Luminária 6W · #1048',650,'Anúncio Natal'],['Studio Bella Lash','WA','Quente','Revendedora','Comprou','Portátil + Adhesive · #1046',715,'Cupom de afiliada']
+ ].map((a,i)=>({id:'l'+i,nome:a[0],canal:a[1],temp:a[2],perfil:a[3],etapa:a[4],interesse:a[5],valor:a[6],origem:a[7]})),
+ pedidos:[
+  {id:'1049',cliente:'Thaís Menezes',status:'Pago',pag:'Pix',valor:85,cidade:'Londrina/PR',hora:'13:20',fone:'(43) 9 9001-0000',origem:'Story patrocinado',obs:'—',end:'Rua Pará, 1450 — Centro\nLondrina/PR · 86010-000',rastreio:'QB482113905BR',itens:[['1×','Professional Adhesive 5g','Cor roxa · lote conferido']]},
+  {id:'1048',cliente:'Camila Rocha',status:'Pago',pag:'Pix',valor:650,cidade:'Curitiba/PR',hora:'11:42',fone:'(41) 9 9700-0000',origem:'Anúncio → WhatsApp',obs:'Pode deixar na portaria.',end:'Av. Sete de Setembro, 3200, ap. 81\nCuritiba/PR · 80230-000',rastreio:'QB482113921BR',itens:[['1×','PROLASH UV LED 6W — Branca','Testar antes de embalar'],['1×','Brinde Natal PRO','Cartão + amostra']]},
+  {id:'1047',cliente:'Juliana Prado',status:'Pago',pag:'Cartão 3x',valor:170,cidade:'Campinas/SP',hora:'10:15',fone:'(19) 9 8122-0000',origem:'Site direto',obs:'—',end:'Rua Barão de Jaguara, 900\nCampinas/SP · 13015-000',rastreio:'QB482113938BR',itens:[['2×','Professional Adhesive 5g','Cor roxa']]},
+  {id:'1046',cliente:'Studio Bella Lash',status:'Separando',pag:'Pix',valor:715,cidade:'Maringá/PR',hora:'09:30',fone:'(44) 9 9844-0000',origem:'Cupom de afiliada',obs:'Nota fiscal no CNPJ.',end:'Av. Brasil, 4100, sala 3\nMaringá/PR · 87013-000',rastreio:'QB482113944BR',itens:[['1×','PROLASH UV LED Portátil — Preto','Conferir carregador'],['1×','Professional Adhesive 3g','Cor roxa']]},
+  {id:'1045',cliente:'Fernanda Lima',status:'Embalado',pag:'Pix',valor:65,cidade:'Belo Horizonte/MG',hora:'ontem',fone:'(31) 9 9277-0000',origem:'Anúncio Natal',obs:'—',end:'Rua da Bahia, 1148\nBelo Horizonte/MG · 30160-011',rastreio:'QB482113902BR',itens:[['1×','Professional Adhesive 3g','Cor roxa']]},
+  {id:'1043',cliente:'Luana Prates',status:'Enviado',pag:'Cartão 3x',valor:725,cidade:'Goiânia/GO',hora:'ontem',fone:'(62) 9 9655-0000',origem:'Instagram Direct',obs:'—',end:'Rua 9, 500 — Setor Oeste\nGoiânia/GO · 74110-100',rastreio:'QB482113877BR',itens:[['1×','PROLASH UV LED 6W — Preta','']]}],
+ carrinhos:[
+  {id:'k1',nome:'Bruna Costa',fone:'(44) 9 9120-0000',itens:'Luminária 6W Preta',valor:650,ha:'2 h',status:'Respondeu à IA'},
+  {id:'k2',nome:'Mirela Duarte',fone:'@mireladuarte.lash',itens:'Luminária 6W Branca',valor:725,ha:'5 h',status:'Mensagem enviada'},
+  {id:'k3',nome:'Kelly Andrade',fone:'(21) 9 8411-0000',itens:'UV LED Portátil Preto',valor:650,ha:'ontem',status:'Recuperado'},
+  {id:'k4',nome:'Paula Freitas',fone:'(27) 9 9930-0000',itens:'3× Adhesive 5g',valor:255,ha:'ontem',status:'Cupom enviado'},
+  {id:'k5',nome:'Jéssica Moura',fone:'(85) 9 9712-0000',itens:'Adhesive 3g',valor:65,ha:'2 dias',status:'Aguardando'},
+  {id:'k6',nome:'Sem nome',fone:'só e-mail',itens:'Luminária 6W Branca',valor:650,ha:'3 dias',status:'Sem telefone'}],
+ segmentos:['Todos os clientes','Leads quentes','Compraram luminária (sem cola)','Carrinho abandonado','Iniciantes','Revendedoras','Clientes inativos (60 dias)'],
+ modelos:[
+  {id:'m1',nome:'natal_pro_oferta',tipo:'Marketing',status:'Aprovado',texto:'Oi, {nome}! O Natal PRO chegou na Prolash 🎄 Use o cupom NATALPRO e ganhe 10% na luminária UV LED e na cola. Válido até 24/12.'},
+  {id:'m2',nome:'recompra_cola',tipo:'Marketing',status:'Aprovado',texto:'Oi, {nome}! Sua cola Professional Adhesive deve estar acabando. Quer repor com frete rápido? Responda SIM que eu te mando o link.'},
+  {id:'m3',nome:'carrinho_lembrete',tipo:'Utilidade',status:'Aprovado',texto:'Oi, {nome}! Seus itens ficaram no carrinho. Finalize aqui: {link}'},
+  {id:'m4',nome:'pedido_enviado',tipo:'Utilidade',status:'Aprovado',texto:'Seu pedido #{pedido} saiu! Rastreio: {rastreio}'},
+  {id:'m5',nome:'lancamento_portatil',tipo:'Marketing',status:'Em análise',texto:'Novidade, {nome}: a PROLASH UV LED Portátil, sem fio, chegou! Quer ver o vídeo?'}],
+ campanhas:[
+  {id:'d1',nome:'Natal PRO — clientes',modelo:'m1',seg:'Todos os clientes',quando:'12/12 · 10:00',status:'Agendada',env:0,lidas:0,resp:0,vendas:0},
+  {id:'d2',nome:'Recompra de cola',modelo:'m2',seg:'Compraram luminária (sem cola)',quando:'08/12 · 14:00',status:'Enviada',env:184,lidas:151,resp:42,vendas:2380},
+  {id:'d3',nome:'Lançamento Portátil',modelo:'m5',seg:'Leads quentes',quando:'—',status:'Rascunho',env:0,lidas:0,resp:0,vendas:0},
+  {id:'d4',nome:'Black Friday',modelo:'m1',seg:'Todos os clientes',quando:'28/11 · 09:00',status:'Enviada',env:612,lidas:498,resp:131,vendas:9150}],
+ automacoes:[
+  {id:'u1',nome:'Recuperar carrinho abandonado',gatilho:'Carrinho sem pagamento',espera:'1 hora',modelo:'m3',on:true},
+  {id:'u2',nome:'Cupom para carrinho parado',gatilho:'Carrinho ainda aberto',espera:'24 horas',modelo:'m1',on:true},
+  {id:'u3',nome:'Pedido enviado + rastreio',gatilho:'Etiqueta gerada',espera:'Na hora',modelo:'m4',on:true},
+  {id:'u4',nome:'Pós-venda',gatilho:'Pedido entregue',espera:'3 dias',modelo:'m2',on:true},
+  {id:'u5',nome:'Lembrete de recompra da cola',gatilho:'Comprou cola',espera:'30 dias',modelo:'m2',on:false}],
+ afiliadas:[{id:'a1',nome:'Lari',cupom:'[CUPOM DA LARI]',vendas:9,faturado:3420,comissao:'[%]'}]
+};
+const KEY='prolash-crm-clean';
+const clone=o=>JSON.parse(JSON.stringify(o));
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||clone(SEED)}catch(e){DB=clone(SEED)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+
+/* ================= ESTADO / HELPERS ================= */
+const S={fcamp:'Todas',conv:'c1',aba:'Todas',iaOn:{},canal:'Todos',temp:'Todas',perfil:'Todos',ped:'1048',frete:'PAC',busca:''};
+const R$=v=>v?'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:0}):'—';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tc=t=>t==='Quente'?'c-bad':t==='Morno'?'c-warn':'c-info';
+const ORD=['Pago','Separando','Embalado','Enviado','Entregue'];
+const pc=s=>s==='Pago'?'c-ok':s==='Separando'?'c-warn':s==='Embalado'?'c-info':s==='Enviado'?'c-acc':'c-solid';
+const $=id=>document.getElementById(id);
+const toast=t=>{const el=$('toast');el.querySelector('span').textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2300)};
+const seg=(k,opts)=>`<div class="seg" role="group">${opts.map(o=>`<button type="button" class="${S[k]===o?'on':''}" data-set="${k}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+const aEnviar=()=>DB.pedidos.filter(p=>['Pago','Separando','Embalado'].includes(p.status));
+
+/* ================= MENU ================= */
+const MENU=[['Atendimento',[['painel','Painel'],['conversas','Conversas','conv'],['funil','Funil de leads']]],
+ ['Marketing',[['disparos','Disparos']]],
+ ['Vendas',[['expedicao','Expedição','exp'],['carrinhos','Carrinhos e afiliadas'],['clientes','Clientes']]],
+ ['Loja',[['produtos','Produtos'],['bot','Chatbot IA']]],['Ajustes',[['aparencia','Aparência']]]];
+const TITLES=Object.fromEntries(MENU.flatMap(g=>g[1]).map(([k,t])=>[k,t]));
+const closed=new Set();
+function drawNav(cur){
+ const cnt={conv:DB.conversas.filter(c=>c.status==='Aguardando você').length||'',exp:aEnviar().length||''};
+ $('nav').innerHTML=MENU.map(([g,its],gi)=>`<button class="gh" data-grp="${gi}" aria-expanded="${!closed.has(gi)}"><span>${g}</span>${I('chev',14)}</button><div class="gl" ${closed.has(gi)?'hidden':''}>${its.map(([k,t,c])=>`<a class="ni ${k===cur?'on':''}" href="#${k}" title="${t}">${I(k==='bot'?'bot':k)}<span class="lbl">${t}</span>${c&&cnt[c]?`<span class="cnt">${cnt[c]}</span>`:''}</a>`).join('')}</div>`).join('');
+ $('tabbar').innerHTML=[['painel','Painel'],['conversas','Inbox'],['funil','Funil'],['disparos','Disparos'],['expedicao','Envios']].map(([k,t])=>`<a href="#${k}" class="${k===cur?'on':''}">${I(k)}${t}</a>`).join('');
+}
+
+/* ================= TELAS ================= */
+const V={};
+V.painel=()=>{
+ const tot=DB.origens||[['Anúncio no Instagram',1950,'#C2185B'],['WhatsApp direto',650,'#2E9E62'],['Site direto',390,'var(--brand)'],['Afiliadas',260,'#7B5CC4']];
+ const soma=tot.reduce((a,b)=>a+b[1],0);
+ const quentes=DB.leads.filter(l=>l.temp==='Quente'&&l.etapa!=='Comprou');
+ return `<div class="ph"><div><p>Quinta-feira, 10 de dezembro · Natal PRO ativo</p><h1>Olá, equipe ${esc(DB.marca.nome)}</h1></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#funil">${I('funil',16)}Ver funil</a><a class="btn pri" href="#expedicao">${I('expedicao',16)}Pedidos para enviar</a></div></div>
+ <section class="kpis">
+  <div class="card kpi hero"><div class="l"><span class="ic">${I('money',17)}</span>Vendas hoje</div><div class="v">${R$(soma)}</div><div class="d" style="color:var(--ok)">▲ 18% vs. ontem · 5 pedidos</div></div>
+  <div class="card kpi"><div class="l"><span class="ic">${I('conversas',17)}</span>Conversas abertas</div><div class="v">18</div><div class="d" style="color:var(--muted)">IA resolveu 14 sozinha</div></div>
+  <div class="card kpi"><div class="l"><span class="ic">${I('fire',17)}</span>Leads quentes</div><div class="v" style="color:var(--bad)">${quentes.length}</div><div class="d" style="color:var(--muted)">prontos para fechar</div></div>
+  <div class="card kpi"><div class="l"><span class="ic">${I('expedicao',17)}</span>Para enviar</div><div class="v">${aEnviar().length}</div><div class="d" style="color:var(--acc)">fichas de separação prontas</div></div>
+ </section>
+ <section class="g2">
+  <div class="card"><div class="ch-h"><h2>Vendas por origem</h2><span class="chip">hoje</span></div>
+   <div style="display:flex;flex-direction:column;gap:16px">${tot.map(([n,v,c])=>`<div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><b>${n}</b><span style="color:var(--muted)">${R$(v)} · ${Math.round(v/soma*100)}%</span></div><div class="bar"><i style="width:${v/soma*100}%;background:${c}"></i></div></div>`).join('')}</div></div>
+  <div class="card"><div class="ch-h"><h2>O que a IA fez hoje</h2><span class="chip c-ok">● ativa</span></div>
+   ${[['14','Respondeu 14 de 18 conversas','Preços, prazos, modelos e uso da cola'],['6','Transcreveu 6 áudios','Entendeu a dúvida e respondeu por escrito'],['2','Recuperou 2 carrinhos · R$ 715','Link do carrinho + cupom NATALPRO'],['4','Pediu sua ajuda em 4 conversas','Revenda, troca e pedidos fora do padrão']].map(([n,t,d])=>`<div class="row"><span class="ic" style="font-weight:400;font-size:13px">${n}</span><div class="t"><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>
+ </section>
+ <section class="g2">
+  <div class="card"><div class="ch-h"><h2>Pedidos aguardando envio</h2><a href="#expedicao" style="font-size:13px;font-weight:400">Abrir expedição</a></div>
+   ${aEnviar().map(p=>`<div class="row"><span style="font-size:12px;font-weight:400;color:var(--acc);width:46px">#${p.id}</span><div class="t"><b>${esc(p.cliente)}</b><span>${esc(p.itens.map(i=>i[0]+' '+i[1]).join(' + '))}</span></div><b style="font-size:13px">${R$(p.valor)}</b><span class="chip ${pc(p.status)}">${p.status}</span></div>`).join('')||'<p style="color:var(--muted)">Tudo enviado 🎉</p>'}</div>
+  <div class="card"><div class="ch-h"><h2>Leads quentes agora</h2><a href="#funil" style="font-size:13px;font-weight:400">Abrir funil</a></div>
+   ${quentes.map(l=>`<div class="row"><span class="chn ${l.canal}">${l.canal}</span><div class="t"><b>${esc(l.nome)}</b><span>${esc(l.origem)} · ${esc(l.interesse)}</span></div><span class="chip">${l.etapa}</span></div>`).join('')}</div>
+ </section>`;
+};
+
+V.conversas=()=>{
+ const f=c=>S.aba==='Todas'||(S.aba==='WhatsApp'&&c.canal==='WA')||(S.aba==='Instagram'&&c.canal==='IG')||(S.aba==='Aguardando'&&c.status==='Aguardando você');
+ const list=DB.conversas.filter(f);const c=DB.conversas.find(x=>x.id===S.conv)||DB.conversas[0];
+ const iaOn=S.iaOn[c.id]!==false;
+ return `<div class="ph"><div><p>WhatsApp e Instagram numa caixa de entrada só</p><h1>Conversas</h1></div>${seg('aba',['Todas','WhatsApp','Instagram','Aguardando'])}</div>
+ <div class="inbox">
+  <section class="card pad0 clist" aria-label="Conversas">${list.map(x=>`<button class="ci ${x.id===c.id?'on':''}" data-conv="${x.id}"><span class="chn ${x.canal}">${x.canal}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">${esc(x.nome)}</b><small style="color:var(--subtle)">${x.hora}</small></span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.msgs[x.msgs.length-1][1])}</span><span style="display:flex;gap:5px;flex-wrap:wrap"><span class="chip ${tc(x.temp)}">${x.temp}</span>${x.status==='Aguardando você'?'<span class="chip c-solid">Aguardando você</span>':`<span class="chip">${x.status}</span>`}</span></span></button>`).join('')||'<p style="padding:16px;color:var(--muted)">Nada neste filtro.</p>'}</section>
+  <section class="card pad0 thread" aria-label="Conversa">
+   <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap"><span class="chn ${c.canal}">${c.canal}</span><div style="flex:1;min-width:0"><b>${esc(c.nome)}</b><div style="font-size:12.5px;color:var(--muted)">${c.canal==='IG'?'Instagram Direct':'WhatsApp'} · ${esc(c.origem)}</div></div><span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:400;color:var(--muted)">IA ${iaOn?'ativa':'pausada'}<button class="tog" data-ia="${c.id}" aria-pressed="${iaOn}" aria-label="Ligar ou pausar a IA nesta conversa"></button></span></div>
+   <div class="msgs" id="msgs">${c.msgs.map(([d,t,h])=>`<div class="bub ${d}">${esc(t)}<small>${d==='ia'?'IA · ':d==='eq'?'Interna · ':d==='eu'?'Você · ':''}${h}</small></div>`).join('')}</div>
+   <form id="send" style="display:flex;gap:10px;padding:12px;border-top:1px solid var(--border)"><label style="flex:1"><span class="sr">Mensagem</span><input class="inp" id="txt" placeholder="${iaOn?'A IA está respondendo — escreva para assumir':'Escreva sua resposta'}" autocomplete="off"></label><button class="btn pri" type="submit">Enviar</button></form>
+  </section>
+  <aside class="card lead-side" style="display:flex;flex-direction:column;gap:14px" aria-label="Ficha">
+   <div><p class="lb">Ficha do lead</p><div class="serif" style="font-size:22px;margin-top:4px">${esc(c.nome)}</div><div style="font-size:13px;color:var(--muted)">${esc(c.fone)}</div></div>
+   <div style="padding:14px;border-radius:12px;background:var(--btn);color:var(--onbrand)"><p class="lb" style="color:inherit;opacity:.7">Classificação da IA</p><div style="font-size:20px;font-weight:400;margin:2px 0 4px">${c.temp}</div><div style="font-size:13px;line-height:1.45">${esc(c.motivo)}</div></div>
+   <div class="mgrid" style="gap:12px">${[['Perfil',c.perfil],['Interesse',c.interesse],['Etapa',c.etapa],['Origem',c.origem]].map(([k,v])=>`<div><p class="lb">${k}</p><b style="font-size:14px">${esc(v)}</b></div>`).join('')}</div>
+   <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto"><button class="btn pri" data-toast="Link do produto enviado">Enviar link do produto</button><button class="btn" data-toast="Pix com cupom NATALPRO enviado">Gerar Pix com cupom</button></div>
+  </aside>
+ </div>`;
+};
+
+V.funil=()=>{
+ const q=S.busca.toLowerCase();
+ const ok=l=>(S.canal==='Todos'||(S.canal==='WhatsApp'?l.canal==='WA':l.canal==='IG'))&&(S.temp==='Todas'||l.temp===S.temp)&&(S.perfil==='Todos'||l.perfil===S.perfil)&&(!q||(l.nome+l.interesse+l.origem).toLowerCase().includes(q));
+ const f=DB.leads.filter(ok);
+ return `<div class="ph"><div><p>Arraste os cards entre as etapas · clique para editar</p><h1>Funil de leads</h1></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="addEtapa">${I('plus',16)}Etapa</button><button class="btn pri" data-act="newLead">${I('plus',16)}Novo lead</button></div></div>
+ <div class="card" style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;padding:14px 16px">
+  <div class="fld"><span class="lb">Canal</span>${seg('canal',['Todos','WhatsApp','Instagram'])}</div>
+  <div class="fld"><span class="lb">Temperatura</span>${seg('temp',['Todas','Quente','Morno','Frio'])}</div>
+  <div class="fld"><span class="lb">Perfil</span>${seg('perfil',['Todos','Lash profissional','Iniciante','Revendedora'])}</div>
+  <label class="fld" style="flex:1 1 200px"><span class="lb">Buscar</span><input class="inp" id="busca" value="${esc(S.busca)}" placeholder="Nome, produto ou origem"></label>
+ </div>
+ <div class="kan">${DB.etapas.map(e=>{const cs=f.filter(l=>l.etapa===e);return `<section class="col" data-drop="${esc(e)}"><div class="col-h"><b>${esc(e)}</b><span class="chip">${cs.length}</span><span class="sum">${R$(cs.reduce((a,b)=>a+(+b.valor||0),0))}</span></div>${cs.map(l=>`<button class="deal" draggable="true" data-lead="${l.id}"><span style="display:flex;justify-content:space-between;gap:8px;width:100%"><b>${esc(l.nome)}</b><span class="chip ${l.canal==='IG'?'c-bad':'c-ok'}" style="font-size:10px">${l.canal}</span></span><span style="font-size:12.5px;color:var(--muted)">${esc(l.interesse)}</span><span style="display:flex;gap:5px;flex-wrap:wrap"><span class="chip ${tc(l.temp)}">${l.temp}</span><span class="chip">${esc(l.perfil)}</span></span><span style="display:flex;justify-content:space-between;width:100%;font-size:12px;color:var(--subtle);border-top:1px solid var(--border);padding-top:7px"><span>${esc(l.origem)}</span><b style="color:var(--text)">${R$(l.valor)}</b></span></button>`).join('')}</section>`}).join('')}</div>`;
+};
+
+V.expedicao=()=>{
+ const p=DB.pedidos.find(x=>x.id===S.ped)||DB.pedidos[0];const idx=ORD.indexOf(p.status);const env=idx>=3;const n1=p.cliente.split(' ')[0];
+ const cnt=s=>DB.pedidos.filter(x=>x.status===s).length;
+ return `<div class="ph"><div><p>Pedido pago na loja entra aqui sozinho, com a ficha pronta</p><h1>Expedição</h1></div><div style="display:flex;gap:8px;flex-wrap:wrap">${['Pago','Separando','Embalado','Enviado'].map(s=>`<span class="chip ${pc(s)}" style="font-size:12.5px;padding:6px 12px">${cnt(s)} ${s.toLowerCase()}</span>`).join('')}</div></div>
+ <div style="display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:14px" class="expg">
+  <section class="card pad0 clist" aria-label="Pedidos">${DB.pedidos.map(x=>`<button class="ci ${x.id===p.id?'on':''}" data-ped="${x.id}" style="flex-direction:column;gap:4px"><span style="display:flex;justify-content:space-between;width:100%"><small style="font-weight:400;color:var(--acc)">#${x.id} · ${x.pag}</small><span class="chip ${pc(x.status)}">${x.status}</span></span><b>${esc(x.cliente)}</b><span style="font-size:13px;color:var(--muted)">${esc(x.itens.map(i=>i[0]+' '+i[1]).join(' + '))}</span><span style="display:flex;justify-content:space-between;width:100%;font-size:12px;color:var(--subtle)"><span>${x.cidade}</span><b style="color:var(--text)">${R$(x.valor)}</b></span></button>`).join('')}</section>
+  <section class="card" style="display:flex;flex-direction:column;gap:20px">
+   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px"><div><p class="lb">Pedido #${p.id} · ${p.hora} · ${p.pag}</p><div class="serif" style="font-size:28px;margin-top:4px">${esc(p.cliente)}</div><div style="font-size:13px;color:var(--muted)">${p.fone} · veio de ${esc(p.origem)}</div></div><div class="serif" style="font-size:28px">${R$(p.valor)}</div></div>
+   <ol class="steps" aria-label="Etapas">${ORD.map((s,i)=>`<li class="${i<=idx?'done':''} ${i===idx?'cur':''}"><i></i><span>${s}</span></li>`).join('')}</ol>
+   <div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+    <div class="box" id="ficha"><div style="display:flex;justify-content:space-between"><p class="lb">Ficha de separação</p><small style="color:var(--subtle)">marque ao conferir</small></div>${p.itens.map(([q,n,d])=>`<label style="display:flex;gap:10px;cursor:pointer"><input type="checkbox" style="width:19px;height:19px;accent-color:var(--brand);margin-top:2px"><span><b style="font-size:14px">${q} ${esc(n)}</b><br><small style="color:var(--muted)">${esc(d)}</small></span></label>`).join('')}<div style="border-top:1px solid var(--border);padding-top:10px;font-size:13px;color:var(--muted)"><b style="color:var(--text)">Obs.:</b> ${esc(p.obs)}</div></div>
+    <div class="box"><p class="lb">Entrega</p><div style="font-size:14px;white-space:pre-line">${esc(p.end)}</div>${[['PAC','6 dias úteis','R$ 22,90'],['SEDEX','2 dias úteis','R$ 38,40']].map(([n,pz,v])=>`<button class="opt ${S.frete===n?'on':''}" data-set="frete" data-val="${n}"><b>${n}</b><span style="color:var(--muted)">${pz}</span><b>${v}</b></button>`).join('')}<small style="color:var(--subtle)">Cotação Melhor Envio pelo peso e medida da caixa</small></div>
+   </div>
+   ${env?`<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:12px;background:var(--okbg);color:var(--ok)"><div><b>Etiqueta gerada · ${S.frete}</b><div style="font-size:13px">Rastreio ${p.rastreio} · enviado no WhatsApp da cliente</div></div><button class="btn sm" data-toast="Abrindo etiqueta para impressão">Imprimir etiqueta</button></div>`:''}
+   <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" data-act="print">Imprimir ficha</button>${idx<2?`<button class="btn" data-act="avanca">Marcar como ${ORD[idx+1].toLowerCase()}</button>`:''}${!env?`<button class="btn pri" data-act="etiqueta">Gerar etiqueta no Melhor Envio</button>`:''}<a class="btn ghost" href="#conversas">Abrir conversa</a></div>
+   <div style="display:flex;flex-direction:column;gap:10px"><p class="lb">Mensagens automáticas (WhatsApp)</p>${[['Pedido confirmado','enviada às '+p.hora,`Oi, ${n1}! Recebemos o pagamento do pedido #${p.id} e já estamos separando 💛`,true],['Pedido enviado',env?'enviada':'sai ao gerar a etiqueta',`Seu pedido saiu! Rastreio: ${p.rastreio}`,env],['Saiu para entrega','pelo rastreio','Seu pedido chega hoje. Fique de olho na campainha!',idx>=4],['Pós-venda','3 dias depois','Como foi a primeira aplicação? Qualquer dúvida é só chamar.',false]].map(([t,q,m,ok])=>`<div class="tl"><span class="d ${ok?'ok':''}"></span><div><b style="font-size:14px">${t}</b> <small style="color:var(--subtle)">· ${q}</small><div style="font-size:13px;color:var(--muted)">${esc(m)}</div></div></div>`).join('')}</div>
+  </section>
+ </div>`;
+};
+
+V.carrinhos=()=>{
+ const ch=s=>s==='Recuperado'?'c-ok':s==='Sem telefone'?'':s==='Aguardando'?'c-bad':'c-warn';
+ return `<div class="ph"><div><p>Últimos 7 dias · recuperação automática pelo WhatsApp</p><h1>Carrinhos e afiliadas</h1></div></div>
+ <section class="kpis"><div class="card kpi"><div class="l">Abandonados</div><div class="v">23</div></div><div class="card kpi"><div class="l">Recuperados pela IA</div><div class="v" style="color:var(--ok)">9</div></div><div class="card kpi"><div class="l">Valor recuperado</div><div class="v">R$ 3.180</div></div><div class="card kpi hero"><div class="l">Taxa de recuperação</div><div class="v" style="color:var(--acc)">39%</div></div></section>
+ <div class="g2" style="grid-template-columns:minmax(0,2fr) minmax(300px,1fr)">
+  <section class="card pad0"><div class="ch-h" style="padding:16px 18px 0"><h2>Carrinhos abandonados</h2><small style="color:var(--muted)">IA chama 1h depois · cupom no dia seguinte</small></div><div class="scroll"><table class="tbl"><thead><tr><th>Cliente</th><th>Carrinho</th><th>Valor</th><th>Há</th><th>Recuperação</th><th><span class="sr">Ação</span></th></tr></thead><tbody>
+  ${DB.carrinhos.map(c=>`<tr><td><b>${esc(c.nome)}</b><br><small style="color:var(--muted)">${esc(c.fone)}</small></td><td style="color:var(--muted)">${esc(c.itens)}</td><td><b>${R$(c.valor)}</b></td><td style="color:var(--muted)">${c.ha}</td><td><span class="chip ${ch(c.status)}">${c.status}</span></td><td style="text-align:right">${c.status==='Aguardando'?`<button class="btn sm pri" data-chamar="${c.id}">Chamar agora</button>`:''}</td></tr>`).join('')}</tbody></table></div></section>
+  <div style="display:flex;flex-direction:column;gap:14px">
+   <section class="card"><div class="ch-h"><h2>Afiliadas</h2><button class="btn sm" data-act="newAf">${I('plus',14)}Nova</button></div>${DB.afiliadas.map(a=>`<div class="box" style="margin-bottom:10px"><div style="display:flex;gap:12px;align-items:center"><span class="av">${esc(a.nome[0]||'?')}</span><div style="flex:1"><b>${esc(a.nome)}</b><div style="font-size:12.5px;color:var(--muted)">Cupom <b style="color:var(--acc)">${esc(a.cupom)}</b></div></div><button class="ib" data-editaf="${a.id}" aria-label="Editar afiliada">${I('edit',16)}</button></div><div class="mgrid" style="grid-template-columns:repeat(3,1fr);gap:8px"><div><p class="lb">Vendas</p><b>${a.vendas}</b></div><div><p class="lb">Faturado</p><b>${R$(a.faturado)}</b></div><div><p class="lb">Comissão</p><b>${esc(a.comissao)}</b></div></div></div>`).join('')}</section>
+   <section class="card"><h2 style="margin-bottom:10px">Vendas bloqueadas</h2><div class="row" style="border:0"><span class="chip c-bad">Recusado</span><div class="t"><b>Vanessa Prado · R$ 725</b><span>Pix enviado pela IA há 20 min</span></div></div><div class="row"><span class="chip c-ok">Recuperada</span><div class="t"><b>Kelly Andrade · R$ 650</b><span>Pagou no Pix</span></div></div></section>
+  </div>
+ </div>`;
+};
+
+V.clientes=()=>{
+ const q=S.busca.toLowerCase();
+ const map={};DB.pedidos.forEach(p=>{(map[p.cliente]=map[p.cliente]||{nome:p.cliente,fone:p.fone,cidade:p.cidade,pedidos:0,total:0,origem:p.origem}).pedidos++;map[p.cliente].total+=p.valor});
+ const rows=Object.values(map).filter(c=>!q||(c.nome+c.cidade).toLowerCase().includes(q));
+ return `<div class="ph"><div><p>Clientes que já compraram na loja</p><h1>Clientes</h1></div><label style="min-width:260px"><span class="sr">Buscar</span><input class="inp" id="busca" value="${esc(S.busca)}" placeholder="Buscar cliente ou cidade"></label></div>
+ <section class="card pad0"><div class="scroll"><table class="tbl"><thead><tr><th>Cliente</th><th>Cidade</th><th>Pedidos</th><th>Total gasto</th><th>Origem</th></tr></thead><tbody>${rows.map(c=>`<tr><td><div style="display:flex;gap:10px;align-items:center"><span class="av" style="width:32px;height:32px;flex-basis:32px;font-size:12px">${esc(c.nome.split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><div><b>${esc(c.nome)}</b><br><small style="color:var(--muted)">${esc(c.fone)}</small></div></div></td><td>${esc(c.cidade)}</td><td>${c.pedidos}</td><td><b>${R$(c.total)}</b></td><td><span class="chip">${esc(c.origem)}</span></td></tr>`).join('')}</tbody></table></div></section>`;
+};
+
+V.produtos=()=>`<div class="ph"><div><p>O chatbot usa estes preços e descrições para responder · edite direto nos campos</p><h1>Produtos</h1></div><button class="btn pri" data-act="newProd">${I('plus',16)}Novo produto</button></div>
+ <div class="prod">${DB.produtos.map(p=>`<article class="card" style="display:flex;flex-direction:column;gap:10px"><div class="pimg" style="background-image:url('${esc(p.img)}')" role="img" aria-label="${esc(p.nome)}"></div>
+  <label class="fld"><span class="lb">Nome</span><input class="inp" data-prod="${p.id}" data-k="nome" value="${esc(p.nome)}"></label>
+  <div class="mgrid" style="grid-template-columns:repeat(3,1fr);gap:8px"><label class="fld"><span class="lb">Pix</span><input class="inp" type="number" data-prod="${p.id}" data-k="pix" value="${p.pix}"></label><label class="fld"><span class="lb">Cartão</span><input class="inp" type="number" data-prod="${p.id}" data-k="cartao" value="${p.cartao}"></label><label class="fld"><span class="lb">Estoque</span><input class="inp" type="number" data-prod="${p.id}" data-k="estoque" value="${p.estoque}"></label></div>
+  <label class="fld"><span class="lb">Descrição para a IA</span><input class="inp" data-prod="${p.id}" data-k="desc" value="${esc(p.desc)}"></label>
+  <label class="fld"><span class="lb">URL da imagem</span><input class="inp" data-prod="${p.id}" data-k="img" value="${esc(p.img)}"></label>
+  <button class="btn sm dang" data-delprod="${p.id}">${I('trash',14)}Remover</button></article>`).join('')}</div>`;
+
+V.bot=()=>{const b=DB.bot;return `<div class="ph"><div><p>Configure como a IA responde no WhatsApp e no Instagram</p><h1>Chatbot IA</h1></div></div>
+ <div class="g2" style="grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr)">
+  <div style="display:flex;flex-direction:column;gap:14px">
+   <section class="card" style="display:flex;flex-direction:column;gap:14px"><h2>Canais</h2>
+    ${[['ativoWA','WhatsApp (API oficial)','Responde mensagens da empresa'],['ativoIG','Instagram Direct','Responde quem chega pelos anúncios e stories']].map(([k,t,d])=>`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${t}</b><div style="font-size:13px;color:var(--muted)">${d}</div></div><button class="tog" data-bot="${k}" aria-pressed="${b[k]}" aria-label="${t}"></button></div>`).join('')}</section>
+   <section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>Personalidade</h2>
+    <div class="mgrid"><label class="fld"><span class="lb">Nome da assistente</span><input class="inp" data-botk="nome" value="${esc(b.nome)}"></label><label class="fld"><span class="lb">Tom de voz</span><select class="inp" data-botk="tom">${['Acolhedor e direto','Formal','Animado','Técnico'].map(o=>`<option ${o===b.tom?'selected':''}>${o}</option>`).join('')}</select></label></div>
+    <label class="fld"><span class="lb">Mensagem de boas-vindas</span><textarea class="inp" data-botk="boas">${esc(b.boas)}</textarea></label>
+    <label class="fld"><span class="lb">Quando não souber, avisar</span><input class="inp" data-botk="fallback" value="${esc(b.fallback)}"></label></section>
+   <section class="card" style="display:flex;flex-direction:column;gap:12px"><div class="ch-h" style="margin:0"><h2>Base de conhecimento</h2><button class="btn sm" data-act="addFaq">${I('plus',14)}Pergunta</button></div>
+    ${b.faq.map((f,i)=>`<div class="box"><label class="fld"><span class="lb">Pergunta</span><input class="inp" data-faq="${i}" data-k="p" value="${esc(f.p)}"></label><label class="fld"><span class="lb">Resposta da IA</span><textarea class="inp" data-faq="${i}" data-k="r" style="min-height:64px">${esc(f.r)}</textarea></label><button class="btn sm dang" data-delfaq="${i}" style="align-self:flex-start">${I('trash',14)}Remover</button></div>`).join('')}
+    <small style="color:var(--muted)">A IA também lê os <a href="#produtos">produtos</a> cadastrados (preços e estoque).</small></section>
+  </div>
+  <section class="card" style="position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:10px"><h2>Prévia</h2>
+   <div style="border-radius:22px;border:1px solid var(--border);overflow:hidden;background:var(--card2)"><div style="display:flex;gap:10px;align-items:center;padding:12px 14px;background:var(--btn);color:var(--onbrand)"><img src="${esc(DB.marca.logo)}" alt="" style="height:28px"><b id="pvNome">${esc(b.nome)}</b></div>
+   <div style="padding:14px;display:flex;flex-direction:column;gap:8px;min-height:300px"><div class="bub ia" id="pvBoas">${esc(b.boas)}</div><div class="bub cli">${esc(b.faq[0]?.p||'Oi!')}</div><div class="bub ia">${esc(b.faq[0]?.r||'')}</div><div class="bub cli">Tem preço pra revenda?</div><div class="bub eq">Não sei responder isso. Avisei a equipe no ${esc(b.fallback)} ✔</div></div></div>
+  </section>
+ </div>`;};
+
+V.aparencia=()=>{const m=DB.marca;const sw=[['Dourado Prolash','#C29731','#E6C36A'],['Rosa Prolash','#C2185B','#F06A9E'],['Champagne','#B9925E','#E2C79C'],['Ametista','#7B5CC4','#A98BEA']];
+ return `<div class="ph"><div><p>Mude a marca, o logo e a cor principal · salva neste navegador</p><h1>Aparência</h1></div><button class="btn dang" data-act="reset">Restaurar dados de exemplo</button></div>
+ <div class="g2">
+  <section class="card" style="display:flex;flex-direction:column;gap:14px"><h2>Marca</h2>
+   <label class="fld"><span class="lb">Nome</span><input class="inp" data-marca="nome" value="${esc(m.nome)}"></label>
+   <label class="fld"><span class="lb">URL do logo</span><input class="inp" data-marca="logo" value="${esc(m.logo)}"></label>
+   <div class="box" style="align-items:center"><img src="${esc(m.logo)}" alt="Logo atual" style="max-height:90px"></div></section>
+  <section class="card" style="display:flex;flex-direction:column;gap:14px"><h2>Cores</h2>
+   <div class="fld"><span class="lb">Paletas prontas</span><div class="sw">${sw.map(([n,a,b])=>`<button title="${n}" aria-label="${n}" class="${m.cor===a?'on':''}" data-sw="${a}|${b}" style="background:linear-gradient(180deg,${b},${a})"></button>`).join('')}</div></div>
+   <div class="mgrid"><label class="fld"><span class="lb">Cor principal</span><input type="color" class="inp" style="padding:4px;height:46px" data-marca="cor" value="${m.cor}"></label><label class="fld"><span class="lb">Cor clara (degradê)</span><input type="color" class="inp" style="padding:4px;height:46px" data-marca="cor2" value="${m.cor2}"></label></div>
+   <div class="fld"><span class="lb">Tema</span>${`<div class="seg"><button class="${document.documentElement.dataset.theme==='light'?'on':''}" data-themeset="light">Claro</button><button class="${document.documentElement.dataset.theme==='dark'?'on':''}" data-themeset="dark">Escuro</button></div>`}</div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri">Botão principal</button><span class="chip c-acc">Destaque</span><span class="chip c-bad">Quente</span><span class="chip c-warn">Morno</span><span class="chip c-info">Frio</span></div></section>
+ </div>`;};
+
+V.disparos=()=>{
+ const md=id=>DB.modelos.find(m=>m.id===id)||{nome:'—',texto:''};
+ const st=s=>s==='Enviada'?'c-ok':s==='Agendada'?'c-acc':s==='Enviando'?'c-info':'';
+ const env=DB.campanhas.reduce((a,c)=>a+c.env,0),lid=DB.campanhas.reduce((a,c)=>a+c.lidas,0),rsp=DB.campanhas.reduce((a,c)=>a+c.resp,0),vd=DB.campanhas.reduce((a,c)=>a+c.vendas,0);
+ const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+ return `<div class="ph"><div><p>Campanhas e mensagens automáticas pelo WhatsApp oficial</p><h1>Disparos</h1></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="newModelo">${I('plus',16)}Modelo</button><button class="btn pri" data-act="newCamp">${I('disparos',16)}Nova campanha</button></div></div>
+ <section class="kpis"><div class="card kpi hero"><div class="l">Mensagens enviadas</div><div class="v">${env.toLocaleString('pt-BR')}</div><div class="d" style="color:var(--muted)">últimos 30 dias</div></div><div class="card kpi"><div class="l">Taxa de leitura</div><div class="v">${pct(lid,env)}</div></div><div class="card kpi"><div class="l">Responderam</div><div class="v">${pct(rsp,env)}</div><div class="d" style="color:var(--muted)">${rsp} conversas abertas</div></div><div class="card kpi"><div class="l">Vendas atribuídas</div><div class="v" style="color:var(--ok)">${R$(vd)}</div></div></section>
+ <section class="card pad0"><div class="ch-h" style="padding:16px 18px 0"><h2>Campanhas</h2>${seg('fcamp',['Todas','Agendada','Enviada','Rascunho'])}</div><div class="scroll"><table class="tbl"><thead><tr><th>Campanha</th><th>Público</th><th>Quando</th><th>Status</th><th>Enviadas</th><th>Lidas</th><th>Respostas</th><th>Vendas</th><th><span class="sr">Ações</span></th></tr></thead><tbody>
+ ${DB.campanhas.filter(c=>S.fcamp==='Todas'||c.status===S.fcamp).map(c=>`<tr><td><b>${esc(c.nome)}</b><br><small style="color:var(--muted)">${esc(md(c.modelo).nome)}</small></td><td>${esc(c.seg)}</td><td style="white-space:nowrap">${esc(c.quando)}</td><td><span class="chip ${st(c.status)}">${c.status}</span></td><td>${c.env||'—'}</td><td>${c.env?pct(c.lidas,c.env):'—'}</td><td>${c.env?c.resp:'—'}</td><td style="white-space:nowrap">${c.vendas?R$(c.vendas):'—'}</td><td style="text-align:right;white-space:nowrap"><button class="ib" data-editcamp="${c.id}" aria-label="Editar campanha">${I('edit',16)}</button>${c.status!=='Enviada'?`<button class="btn sm" data-enviar="${c.id}">Enviar agora</button>`:''}</td></tr>`).join('')}</tbody></table></div></section>
+ <div class="g2">
+  <section class="card"><div class="ch-h"><h2>Disparos automáticos</h2><small style="color:var(--muted)">rodam sozinhos pelo que acontece na loja</small></div>
+   ${DB.automacoes.map(a=>`<div class="row" style="align-items:center"><div class="t"><b>${esc(a.nome)}</b><span>${esc(a.gatilho)} → espera ${esc(a.espera)} → ${esc(md(a.modelo).nome)}</span></div><button class="ib" data-editaut="${a.id}" aria-label="Editar automação">${I('edit',16)}</button><button class="tog" data-aut="${a.id}" aria-pressed="${a.on}" aria-label="Ligar ${esc(a.nome)}"></button></div>`).join('')}</section>
+  <section class="card"><div class="ch-h"><h2>Modelos de mensagem</h2><small style="color:var(--muted)">aprovados pela Meta</small></div>
+   ${DB.modelos.map(m=>`<div class="row" style="align-items:flex-start"><div class="t"><b>${esc(m.nome)}</b><span style="white-space:normal">${esc(m.texto)}</span></div><span class="chip ${m.status==='Aprovado'?'c-ok':'c-warn'}">${m.status}</span><button class="ib" data-editmod="${m.id}" aria-label="Editar modelo">${I('edit',16)}</button></div>`).join('')}
+   <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">Disparos ativos (fora da janela de 24h) só saem com modelo aprovado e para quem aceitou receber mensagens. A Meta cobra por mensagem de modelo enviada.</p></section>
+ </div>`;
+};
+
+/* ================= RENDER / ROTAS ================= */
+function applyBrand(){const r=document.documentElement.style;r.setProperty('--brand',DB.marca.cor);r.setProperty('--brand-2',DB.marca.cor2);$('logoImg').src=DB.marca.logo;$('mLogo').src=DB.marca.logo;$('brandName').textContent=DB.marca.nome;document.title=(TITLES[route()]||'Painel')+' · '+DB.marca.nome+' CRM'}
+const route=()=>{const r=(location.hash||'#painel').slice(1);return V[r]?r:'painel'};
+function render(keepFocus){const r=route();const a=document.activeElement;const fid=keepFocus&&a&&a.id;const pos=fid&&a.selectionStart;
+ $('app').innerHTML=V[r]();drawNav(r);applyBrand();
+ const m=$('msgs');if(m)m.scrollTop=m.scrollHeight;
+ if(fid&&$(fid)){$(fid).focus();try{$(fid).setSelectionRange(pos,pos)}catch(e){}}}
+addEventListener('hashchange',()=>{S.busca='';render();scrollTo(0,0)});
+
+/* ================= MODAL ================= */
+function modal(title,body,onSave,del){$('modal').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="serif" style="font-size:24px">${title}</h2><button class="ib" data-close aria-label="Fechar">✕</button></div><form id="mform" style="display:flex;flex-direction:column;gap:12px">${body}<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">${del?'<button type="button" class="btn dang" id="mdel" style="margin-right:auto">Excluir</button>':''}<button type="button" class="btn" data-close>Cancelar</button><button class="btn pri" type="submit">Salvar</button></div></form>`;
+ $('ov').classList.add('open');setTimeout(()=>$('mform').querySelector('input,select')?.focus(),30);
+ $('mform').onsubmit=e=>{e.preventDefault();onSave(Object.fromEntries(new FormData(e.target)));closeM();save();render()};
+ if(del)$('mdel').onclick=()=>{del();closeM();save();render()}}
+const closeM=()=>$('ov').classList.remove('open');
+const sel=(n,opts,v)=>`<select class="inp" name="${n}">${opts.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;
+function leadForm(l){const isNew=!l;l=l||{nome:'',canal:'WA',temp:'Morno',perfil:'Lash profissional',etapa:DB.etapas[0],interesse:'',valor:0,origem:'WhatsApp orgânico'};
+ modal(isNew?'Novo lead':'Editar lead',`<label class="fld"><span class="lb">Nome</span><input class="inp" name="nome" required value="${esc(l.nome)}"></label>
+ <div class="mgrid"><label class="fld"><span class="lb">Canal</span>${sel('canal',['WA','IG'],l.canal)}</label><label class="fld"><span class="lb">Temperatura</span>${sel('temp',['Quente','Morno','Frio'],l.temp)}</label>
+ <label class="fld"><span class="lb">Perfil</span>${sel('perfil',['Lash profissional','Iniciante','Revendedora'],l.perfil)}</label><label class="fld"><span class="lb">Etapa</span>${sel('etapa',DB.etapas,l.etapa)}</label>
+ <label class="fld"><span class="lb">Interesse</span><input class="inp" name="interesse" value="${esc(l.interesse)}"></label><label class="fld"><span class="lb">Valor (R$)</span><input class="inp" type="number" name="valor" value="${l.valor}"></label></div>
+ <label class="fld"><span class="lb">Origem</span><input class="inp" name="origem" value="${esc(l.origem)}"></label>`,
+ d=>{d.valor=+d.valor||0;if(isNew)DB.leads.unshift({id:'l'+Date.now(),...d});else Object.assign(l,d);toast(isNew?'Lead criado':'Lead atualizado')},
+ isNew?null:()=>{DB.leads=DB.leads.filter(x=>x!==l);toast('Lead excluído')})}
+
+/* ================= EVENTOS ================= */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+ if('close' in d){closeM();return}
+ if(d.grp!=null){const g=+d.grp;closed.has(g)?closed.delete(g):closed.add(g);drawNav(route());return}
+ if(d.set){S[d.set]=d.val;render();return}
+ if(d.conv){S.conv=d.conv;render();return}
+ if(d.ped){S.ped=d.ped;render();return}
+ if(d.lead){leadForm(DB.leads.find(l=>l.id===d.lead));return}
+ if(d.ia){S.iaOn[d.ia]=S.iaOn[d.ia]===false;render();toast(S.iaOn[d.ia]===false?'IA pausada — você responde':'IA reativada');return}
+ if(d.chamar){DB.carrinhos.find(c=>c.id===d.chamar).status='Mensagem enviada';save();render();toast('Mensagem de recuperação enviada');return}
+ if(d.bot){DB.bot[d.bot]=!DB.bot[d.bot];save();render();return}
+ if(d.delprod){DB.produtos=DB.produtos.filter(p=>p.id!==d.delprod);save();render();toast('Produto removido');return}
+ if(d.delfaq!=null){DB.bot.faq.splice(+d.delfaq,1);save();render();return}
+ if(d.sw){const[a,b]=d.sw.split('|');DB.marca.cor=a;DB.marca.cor2=b;save();render();return}
+ if(d.themeset){setTheme(d.themeset);render();return}
+ if(d.editaf){const a=DB.afiliadas.find(x=>x.id===d.editaf);afForm(a);return}
+ if(d.editcamp){campForm(DB.campanhas.find(x=>x.id===d.editcamp));return}
+ if(d.editmod){modForm(DB.modelos.find(x=>x.id===d.editmod));return}
+ if(d.editaut){autForm(DB.automacoes.find(x=>x.id===d.editaut));return}
+ if(d.aut){const a=DB.automacoes.find(x=>x.id===d.aut);a.on=!a.on;save();render();toast(a.nome+(a.on?' ligada':' desligada'));return}
+ if(d.enviar){const c=DB.campanhas.find(x=>x.id===d.enviar);const m=DB.modelos.find(x=>x.id===c.modelo);if(m&&m.status!=='Aprovado'){toast('Esse modelo ainda está em análise na Meta');return}modal('Enviar agora?',`<p style="margin:0">A campanha <b>${esc(c.nome)}</b> vai para o público <b>${esc(c.seg)}</b>. No sistema real, isso dispara as mensagens de verdade.</p>`,()=>{c.status='Enviada';c.quando='Agora';c.env=120;c.lidas=0;c.resp=0;toast('Campanha enviada')});return}
+ if(d.toast){toast(d.toast);return}
+ const act=d.act;if(!act)return;
+ if(act==='newLead')leadForm();
+ if(act==='addEtapa')modal('Nova etapa do funil','<label class="fld"><span class="lb">Nome da etapa</span><input class="inp" name="n" required placeholder="Ex.: Pós-venda"></label>',x=>{DB.etapas.push(x.n);toast('Etapa criada')});
+ if(act==='etiqueta'){const p=DB.pedidos.find(x=>x.id===S.ped);p.status='Enviado';save();render();toast('Etiqueta gerada e rastreio enviado à cliente')}
+ if(act==='avanca'){const p=DB.pedidos.find(x=>x.id===S.ped);p.status=ORD[ORD.indexOf(p.status)+1];save();render();toast('Pedido marcado como '+p.status.toLowerCase())}
+ if(act==='print'){const w=open('','_blank');if(w){w.document.write('<title>Ficha</title><body style="font-family:sans-serif;padding:24px">'+$('ficha').innerHTML+'</body>');w.document.close();w.print()}}
+ if(act==='newProd'){DB.produtos.push({id:'p'+Date.now(),nome:'Novo produto',pix:0,cartao:0,estoque:0,img:DB.marca.logo,desc:''});save();render();toast('Produto criado — edite os campos')}
+ if(act==='addFaq'){DB.bot.faq.push({p:'Nova pergunta',r:'Resposta da IA'});save();render()}
+ if(act==='newAf')afForm();
+ if(act==='newCamp')campForm();
+ if(act==='newModelo')modForm();
+ if(act==='reset')confirmReset();
+});
+
+function campForm(c){const isNew=!c;c=c||{nome:'',modelo:DB.modelos[0].id,seg:DB.segmentos[0],quando:'',status:'Rascunho',env:0,lidas:0,resp:0,vendas:0};
+ modal(isNew?'Nova campanha':'Editar campanha',`<label class="fld"><span class="lb">Nome da campanha</span><input class="inp" name="nome" required value="${esc(c.nome)}"></label>
+ <div class="mgrid"><label class="fld"><span class="lb">Público</span><select class="inp" name="seg">${DB.segmentos.map(o=>`<option ${o===c.seg?'selected':''}>${o}</option>`).join('')}</select></label>
+ <label class="fld"><span class="lb">Modelo</span><select class="inp" name="modelo" id="cmod">${DB.modelos.map(m=>`<option value="${m.id}" ${m.id===c.modelo?'selected':''}>${esc(m.nome)}${m.status!=='Aprovado'?' (em análise)':''}</option>`).join('')}</select></label>
+ <label class="fld"><span class="lb">Data e hora</span><input class="inp" name="quando" value="${esc(c.quando)}" placeholder="Ex.: 15/12 · 10:00"></label>
+ <label class="fld"><span class="lb">Status</span><select class="inp" name="status">${['Rascunho','Agendada'].map(o=>`<option ${o===c.status?'selected':''}>${o}</option>`).join('')}</select></label></div>
+ <div class="fld"><span class="lb">Prévia</span><div class="bub ia" id="cprev" style="max-width:100%">${esc((DB.modelos.find(m=>m.id===c.modelo)||{}).texto||'').replace('{nome}','Camila')}</div></div>`,
+ d=>{if(isNew)DB.campanhas.unshift({id:'d'+Date.now(),env:0,lidas:0,resp:0,vendas:0,...d});else Object.assign(c,d);toast(isNew?'Campanha criada':'Campanha salva')},isNew?null:()=>{DB.campanhas=DB.campanhas.filter(x=>x!==c)});
+ $('cmod').onchange=e=>{$('cprev').textContent=(DB.modelos.find(m=>m.id===e.target.value)||{}).texto.replace('{nome}','Camila')}}
+function modForm(m){const isNew=!m;m=m||{nome:'',tipo:'Marketing',status:'Em análise',texto:''};
+ modal(isNew?'Novo modelo':'Editar modelo',`<div class="mgrid"><label class="fld"><span class="lb">Nome (sem espaços)</span><input class="inp" name="nome" required value="${esc(m.nome)}" placeholder="ex.: oferta_natal"></label><label class="fld"><span class="lb">Categoria</span><select class="inp" name="tipo">${['Marketing','Utilidade'].map(o=>`<option ${o===m.tipo?'selected':''}>${o}</option>`).join('')}</select></label></div>
+ <label class="fld"><span class="lb">Texto · use {nome}, {link}, {pedido}</span><textarea class="inp" name="texto" required>${esc(m.texto)}</textarea></label><p style="margin:0;font-size:12.5px;color:var(--muted)">Modelo novo ou editado volta para análise da Meta antes de poder ser disparado.</p>`,
+ d=>{d.status='Em análise';if(isNew)DB.modelos.push({id:'m'+Date.now(),...d});else Object.assign(m,d);toast('Modelo enviado para análise da Meta')},isNew?null:()=>{DB.modelos=DB.modelos.filter(x=>x!==m)})}
+function autForm(a){modal('Editar automação',`<label class="fld"><span class="lb">Nome</span><input class="inp" name="nome" value="${esc(a.nome)}"></label><div class="mgrid"><label class="fld"><span class="lb">Esperar</span><select class="inp" name="espera">${['Na hora','30 minutos','1 hora','3 horas','24 horas','3 dias','7 dias','30 dias'].map(o=>`<option ${o===a.espera?'selected':''}>${o}</option>`).join('')}</select></label><label class="fld"><span class="lb">Modelo</span><select class="inp" name="modelo">${DB.modelos.map(m=>`<option value="${m.id}" ${m.id===a.modelo?'selected':''}>${esc(m.nome)}</option>`).join('')}</select></label></div><p style="margin:0;font-size:12.5px;color:var(--muted)">Gatilho: ${esc(a.gatilho)}</p>`,d=>{Object.assign(a,d);toast('Automação salva')})}
+function confirmReset(){modal('Restaurar dados de exemplo?','<p style="margin:0;color:var(--muted)">Tudo o que você editou neste navegador volta para os dados de exemplo.</p>',()=>{DB=clone(SEED);toast('Dados restaurados')});return true}
+function afForm(a){const isNew=!a;a=a||{nome:'',cupom:'',vendas:0,faturado:0,comissao:''};
+ modal(isNew?'Nova afiliada':'Editar afiliada',`<div class="mgrid"><label class="fld"><span class="lb">Nome</span><input class="inp" name="nome" required value="${esc(a.nome)}"></label><label class="fld"><span class="lb">Cupom</span><input class="inp" name="cupom" value="${esc(a.cupom)}"></label><label class="fld"><span class="lb">Comissão</span><input class="inp" name="comissao" value="${esc(a.comissao)}" placeholder="Ex.: 10%"></label></div>`,
+ x=>{if(isNew)DB.afiliadas.push({id:'a'+Date.now(),vendas:0,faturado:0,...x});else Object.assign(a,x)},isNew?null:()=>{DB.afiliadas=DB.afiliadas.filter(y=>y!==a)})}
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(t.id==='busca'){S.busca=t.value;render(true);return}
+ if(d.prod){const p=DB.produtos.find(x=>x.id===d.prod);p[d.k]=t.type==='number'?+t.value:t.value;save();if(d.k==='img')t.closest('article').querySelector('.pimg').style.backgroundImage=`url('${t.value}')`;return}
+ if(d.botk){DB.bot[d.botk]=t.value;save();if(d.botk==='nome')$('pvNome').textContent=t.value;if(d.botk==='boas')$('pvBoas').textContent=t.value;return}
+ if(d.faq!=null){DB.bot.faq[+d.faq][d.k]=t.value;save();return}
+ if(d.marca){DB.marca[d.marca]=t.value;save();applyBrand();if(d.marca==='logo')t.closest('section').querySelector('img').src=t.value}});
+document.addEventListener('change',e=>{if(e.target.dataset.botk==='tom'){DB.bot.tom=e.target.value;save()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='send')return;e.preventDefault();const v=$('txt').value.trim();if(!v)return;const c=DB.conversas.find(x=>x.id===S.conv);c.msgs.push(['eu',v,new Date().toTimeString().slice(0,5)]);S.iaOn[c.id]=false;c.status='Você respondeu';save();render()});
+/* drag & drop do funil */
+let dragId=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest('.deal');if(!c)return;dragId=c.dataset.lead;c.classList.add('drag');e.dataTransfer.effectAllowed='move'});
+document.addEventListener('dragend',e=>{e.target.closest?.('.deal')?.classList.remove('drag');document.querySelectorAll('.col.over').forEach(x=>x.classList.remove('over'))});
+document.addEventListener('dragover',e=>{const col=e.target.closest('[data-drop]');if(!col||!dragId)return;e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')});
+document.addEventListener('drop',e=>{const col=e.target.closest('[data-drop]');if(!col||!dragId)return;e.preventDefault();const l=DB.leads.find(x=>x.id===dragId);l.etapa=col.dataset.drop;dragId=null;save();render();toast(l.nome+' → '+l.etapa)});
+/* tema, menu mini, busca rápida */
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem(KEY+'-theme',t)}catch(e){}}
+try{const t=localStorage.getItem(KEY+'-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+$('theme').onclick=()=>{setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');if(route()==='aparencia')render()};
+$('mini').onclick=()=>$('side').classList.toggle('mini');
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeM()});
+const ITEMS=()=>[...Object.entries(TITLES).map(([k,t])=>({t,h:'#'+k,s:'Tela'})),...DB.pedidos.map(p=>({t:'#'+p.id+' · '+p.cliente,h:'#expedicao',s:'Pedido',ped:p.id})),...DB.leads.map(l=>({t:l.nome,h:'#funil',s:'Lead · '+l.etapa}))];
+let kIdx=0;
+function drawK(){const q=$('kin').value.toLowerCase();const it=ITEMS().filter(i=>i.t.toLowerCase().includes(q)).slice(0,9);kIdx=Math.min(kIdx,it.length-1);$('klist').innerHTML=it.map((i,n)=>`<a href="${i.h}" class="${n===kIdx?'sel':''}" ${i.ped?`data-kped="${i.ped}"`:''}><span style="flex:1">${esc(i.t)}</span><small style="color:var(--subtle)">${i.s}</small></a>`).join('')||'<p style="padding:14px 18px;color:var(--muted)">Nada encontrado</p>'}
+const openK=()=>{$('kov').classList.add('open');$('kin').value='';kIdx=0;drawK();$('kin').focus()};const closeK=()=>$('kov').classList.remove('open');
+$('openK').onclick=openK;$('kin').oninput=()=>{kIdx=0;drawK()};
+$('kov').addEventListener('click',e=>{const a=e.target.closest('a');if(a){if(a.dataset.kped)S.ped=a.dataset.kped;closeK()}else if(e.target.id==='kov')closeK()});
+$('kin').addEventListener('keydown',e=>{const n=$('klist').querySelectorAll('a').length;if(e.key==='ArrowDown'){kIdx=(kIdx+1)%n;drawK();e.preventDefault()}if(e.key==='ArrowUp'){kIdx=(kIdx-1+n)%n;drawK();e.preventDefault()}if(e.key==='Enter'){$('klist').querySelectorAll('a')[kIdx]?.click()}});
+$('kin').addEventListener('keydown',e=>{if(e.key==='Escape')closeK()});
+$('modal').addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!$('kov').classList.contains('open')){e.preventDefault();openK()}});
+/* responsivo da expedição */
+const mq=matchMedia('(max-width:860px)');const fixExp=()=>{const g=document.querySelector('.expg');if(g)g.style.gridTemplateColumns=mq.matches?'1fr':'minmax(0,340px) minmax(0,1fr)'};
+new MutationObserver(fixExp).observe($('app'),{childList:true});mq.addEventListener('change',fixExp);
+render();
+</script>
+</body>
+</html>
